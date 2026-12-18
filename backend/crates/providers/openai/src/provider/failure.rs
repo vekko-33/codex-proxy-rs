@@ -1740,6 +1740,9 @@ fn upstream_failure_summary(
         CodexFailureCategory::TurnRateLimited => {
             (ProviderErrorKind::RateLimited, "当前账号的模型请求频率受限")
         }
+        CodexFailureCategory::ToolRateLimited => {
+            (ProviderErrorKind::RateLimited, "上游工具请求频率受限")
+        }
         CodexFailureCategory::CloudflareChallenge => {
             (ProviderErrorKind::Unavailable, "Cloudflare 要求验证请求")
         }
@@ -1814,6 +1817,7 @@ fn account_failure(failure: &CodexUpstreamFailure) -> Option<CodexAccountFailure
         }
         CodexFailureCategory::ModelUnsupported
         | CodexFailureCategory::TurnRateLimited
+        | CodexFailureCategory::ToolRateLimited
         | CodexFailureCategory::InvalidRequest
         | CodexFailureCategory::PermissionDenied
         | CodexFailureCategory::Timeout
